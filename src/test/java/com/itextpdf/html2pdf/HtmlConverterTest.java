@@ -23,6 +23,7 @@
 package com.itextpdf.html2pdf;
 
 import com.itextpdf.html2pdf.exceptions.Html2PdfException;
+import com.itextpdf.io.util.UrlUtil;
 import com.itextpdf.kernel.pdf.PdfAConformance;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfOutputIntent;
@@ -37,10 +38,15 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @Tag("IntegrationTest")
 public class HtmlConverterTest extends ExtendedITextTest {
@@ -111,6 +117,27 @@ public class HtmlConverterTest extends ExtendedITextTest {
 
         Assertions.assertNull(new CompareTool().compareByContent(destinationPdf, cmpPdf, DESTINATION_FOLDER,
                 "diff_simple_"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("extensions")
+    public void selfClosedDivTagTest(String extension) throws IOException, InterruptedException {
+        String name = "selfClosedDivTag";
+        String sourceHtml = SOURCE_FOLDER + name + "." + extension;
+        String cmpPdf = SOURCE_FOLDER + "cmp_" + name + "_" + extension + ".pdf";
+        String destinationPdf = DESTINATION_FOLDER + name + "_" + extension + ".pdf";
+
+        try (FileInputStream fileInputStream = new FileInputStream(sourceHtml);
+             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(destinationPdf))) {
+            HtmlConverter.convertToPdf(fileInputStream, pdfDocument);
+        }
+        System.out.println("html: " + UrlUtil.getNormalizedFileUriString(sourceHtml) + "\n");
+        Assertions.assertNull(new CompareTool().compareByContent(destinationPdf, cmpPdf, DESTINATION_FOLDER,
+                "diff_" + name + "_"));
+    }
+
+    public static List<String> extensions() {
+        return Arrays.asList("html", "xhtml", "xht");
     }
 
     private static PdfDocument createTempDoc() throws IOException {

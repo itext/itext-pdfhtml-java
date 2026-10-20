@@ -47,16 +47,16 @@ import com.itextpdf.test.ExtendedITextTest;
 import com.itextpdf.test.LogLevelConstants;
 import com.itextpdf.test.annotations.LogMessage;
 import com.itextpdf.test.annotations.LogMessages;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 @Tag("IntegrationTest")
 public class SvgTest extends ExtendedITextTest {
@@ -138,10 +138,10 @@ public class SvgTest extends ExtendedITextTest {
 
     @Test
     public void convertInlineSvgCircle() throws IOException, InterruptedException {
-      String html = "inline_svg_circle";
-      PdfDocument pdfDoc = new PdfDocument(new PdfWriter(DESTINATION_FOLDER + html + ".pdf"));
-      pdfDoc.addNewPage();
-      String string_file = "<!DOCTYPE html>\n" +
+        String html = "inline_svg_circle";
+        PdfDocument pdfDoc = new PdfDocument(new PdfWriter(DESTINATION_FOLDER + html + ".pdf"));
+        pdfDoc.addNewPage();
+        String string_file = "<!DOCTYPE html>\n" +
                 "<html>\n" +
                 "<body>\n" +
                 "\n" +
@@ -152,9 +152,9 @@ public class SvgTest extends ExtendedITextTest {
                 "</body>\n" +
 
                 "</html>";
-      HtmlConverter.convertToPdf(string_file, pdfDoc, new ConverterProperties());
-      Assertions.assertNull(new CompareTool().compareByContent(
-              DESTINATION_FOLDER + html + ".pdf", SOURCE_FOLDER + "cmp_" + html + ".pdf", DESTINATION_FOLDER));
+        HtmlConverter.convertToPdf(string_file, pdfDoc, new ConverterProperties());
+        Assertions.assertNull(new CompareTool().compareByContent(
+                DESTINATION_FOLDER + html + ".pdf", SOURCE_FOLDER + "cmp_" + html + ".pdf", DESTINATION_FOLDER));
     }
 
 
@@ -516,6 +516,7 @@ public class SvgTest extends ExtendedITextTest {
     public void relativeSvgDifferentGrandparentTest() throws IOException, InterruptedException {
         convertAndCompare("relativeSvgDifferentGrandparent");
     }
+
     @Test
     //TODO DEVSIX-10188 Support URL-escaped colours for svg images.
     public void inlineColorTest() throws IOException, InterruptedException {

@@ -26,7 +26,7 @@ import com.itextpdf.forms.form.FormProperty;
 import com.itextpdf.html2pdf.attach.ITagWorker;
 import com.itextpdf.html2pdf.attach.ProcessorContext;
 import com.itextpdf.html2pdf.html.AttributeConstants;
-import com.itextpdf.styledxmlparser.jsoup.nodes.TextNode;
+import org.jsoup.nodes.TextNode;
 import com.itextpdf.styledxmlparser.node.IElementNode;
 import com.itextpdf.styledxmlparser.node.impl.jsoup.node.JsoupTextNode;
 

@@ -55,23 +55,22 @@ import com.itextpdf.layout.element.Text;
 import com.itextpdf.layout.properties.Leading;
 import com.itextpdf.layout.properties.Property;
 import com.itextpdf.layout.properties.UnitValue;
-import com.itextpdf.layout.renderer.MetaInfoContainer;
 import com.itextpdf.pdfa.PdfADocument;
 import com.itextpdf.styledxmlparser.logs.StyledXmlParserLogMessageConstant;
 import com.itextpdf.test.ExtendedITextTest;
 import com.itextpdf.test.annotations.LogMessage;
 import com.itextpdf.test.annotations.LogMessages;
 import com.itextpdf.test.pdfa.VeraPdfValidator;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 @Tag("IntegrationTest")
 public class Html2ElementsTest extends ExtendedITextTest {
@@ -128,15 +127,23 @@ public class Html2ElementsTest extends ExtendedITextTest {
     }
 
     @Test
-    // Handles malformed html
+    @LogMessages(messages =
+    @LogMessage(messageTemplate = Html2PdfLogMessageConstant.WORKER_UNABLE_TO_PROCESS_OTHER_WORKER))
     public void htmlToElementsTest04() {
         String html = "<p>Hello world!<table><td>123";
         List<IElement> lst = HtmlConverter.convertToElements(html);
-        Assertions.assertTrue(lst.size() == 2);
+        Assertions.assertTrue(lst.size() == 1);
         Assertions.assertTrue(lst.get(0) instanceof Paragraph);
-        Assertions.assertTrue(lst.get(1) instanceof Table);
         Assertions.assertEquals("Hello world!", ((Text) ((Paragraph) lst.get(0)).getChildren().get(0)).getText());
-        Assertions.assertEquals("123", ((Text) (((Paragraph) ((Table) lst.get(1)).getCell(0, 0).getChildren().get(0)).getChildren().get(0))).getText());
+    }
+
+    @Test
+    public void htmlToElementsInvalidHtmlTest() {
+        String html = "<p <div>some content</div>";
+        List<IElement> lst = HtmlConverter.convertToElements(html);
+        Assertions.assertTrue(lst.size() == 1);
+        Assertions.assertTrue(lst.get(0) instanceof Paragraph);
+        Assertions.assertEquals("some content", ((Text) ((Paragraph) lst.get(0)).getChildren().get(0)).getText());
     }
 
     @Test
@@ -438,7 +445,7 @@ public class Html2ElementsTest extends ExtendedITextTest {
     }
 
     @Test
-    public  void unsetLetterSpacingTest() {
+    public void unsetLetterSpacingTest() {
         String unsetDoc = "<div style=\"letter-spacing: unset;\">Test</div>";
         Div div = (Div) HtmlConverter.convertToElements(unsetDoc).get(0);
         Assertions.assertNull(div.<Integer>getProperty(Property.CHARACTER_SPACING));

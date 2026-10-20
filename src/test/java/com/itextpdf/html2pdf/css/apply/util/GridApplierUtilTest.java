@@ -41,20 +41,20 @@ import com.itextpdf.layout.properties.grid.PercentValue;
 import com.itextpdf.layout.properties.grid.PointValue;
 import com.itextpdf.layout.properties.grid.TemplateValue;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
-import com.itextpdf.styledxmlparser.jsoup.nodes.Element;
 import com.itextpdf.styledxmlparser.node.IElementNode;
 import com.itextpdf.styledxmlparser.node.impl.jsoup.node.JsoupElementNode;
 import com.itextpdf.test.ExtendedITextTest;
 import com.itextpdf.test.annotations.LogMessage;
 import com.itextpdf.test.annotations.LogMessages;
+import org.jsoup.nodes.Element;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 @Tag("UnitTest")
 public class GridApplierUtilTest extends ExtendedITextTest {
@@ -393,14 +393,14 @@ public class GridApplierUtilTest extends ExtendedITextTest {
         Assertions.assertEquals(actualColValues.get(1).getType(), GridValue.ValueType.FLEX);
         Assertions.assertEquals(actualColValues.get(2).getType(), GridValue.ValueType.AUTO);
         Assertions.assertEquals(actualColValues.get(3).getType(), GridValue.ValueType.FLEX);
-        Assertions.assertEquals(75.0f, ((PointValue)actualColValues.get(4)).getValue());
-        Assertions.assertEquals(20.0f, ((PercentValue)actualColValues.get(5)).getValue());
+        Assertions.assertEquals(75.0f, ((PointValue) actualColValues.get(4)).getValue());
+        Assertions.assertEquals(20.0f, ((PercentValue) actualColValues.get(5)).getValue());
         List<TemplateValue> actualRowValues = element.<List<TemplateValue>>getProperty(Property.GRID_TEMPLATE_ROWS);
         Assertions.assertEquals(4, actualRowValues.size());
-        Assertions.assertEquals(7.5f, ((PointValue)actualRowValues.get(0)).getValue());
-        Assertions.assertEquals(20.0f, ((PointValue)actualRowValues.get(1)).getValue());
-        Assertions.assertEquals(0.0f, ((PointValue)actualRowValues.get(2)).getValue());
-        Assertions.assertEquals(60.0f, ((PointValue)actualRowValues.get(3)).getValue());
+        Assertions.assertEquals(7.5f, ((PointValue) actualRowValues.get(0)).getValue());
+        Assertions.assertEquals(20.0f, ((PointValue) actualRowValues.get(1)).getValue());
+        Assertions.assertEquals(0.0f, ((PointValue) actualRowValues.get(2)).getValue());
+        Assertions.assertEquals(60.0f, ((PointValue) actualRowValues.get(3)).getValue());
     }
 
     @Test
@@ -416,22 +416,22 @@ public class GridApplierUtilTest extends ExtendedITextTest {
         Assertions.assertEquals(4, actualColValues.size());
 
         Assertions.assertEquals(GridValue.ValueType.MINMAX, actualColValues.get(0).getType());
-        Assertions.assertEquals(GridValue.ValueType.MIN_CONTENT, ((MinMaxValue)actualColValues.get(0)).getMin().getType());
-        Assertions.assertEquals(GridValue.ValueType.FLEX, ((MinMaxValue)actualColValues.get(0)).getMax().getType());
+        Assertions.assertEquals(GridValue.ValueType.MIN_CONTENT, ((MinMaxValue) actualColValues.get(0)).getMin().getType());
+        Assertions.assertEquals(GridValue.ValueType.FLEX, ((MinMaxValue) actualColValues.get(0)).getMax().getType());
         Assertions.assertEquals(GridValue.ValueType.FIT_CONTENT, actualColValues.get(1).getType());
-        Assertions.assertEquals(GridValue.ValueType.PERCENT, ((FitContentValue)actualColValues.get(1)).getLength().getType());
+        Assertions.assertEquals(GridValue.ValueType.PERCENT, ((FitContentValue) actualColValues.get(1)).getLength().getType());
         Assertions.assertEquals(GridValue.ValueType.FIT_CONTENT, actualColValues.get(2).getType());
-        Assertions.assertEquals(GridValue.ValueType.POINT, ((FitContentValue)actualColValues.get(2)).getLength().getType());
+        Assertions.assertEquals(GridValue.ValueType.POINT, ((FitContentValue) actualColValues.get(2)).getLength().getType());
         Assertions.assertEquals(GridValue.ValueType.FIXED_REPEAT, actualColValues.get(3).getType());
-        Assertions.assertEquals(GridValue.ValueType.FIT_CONTENT, ((FixedRepeatValue)actualColValues.get(3)).getValues().get(0).getType());
+        Assertions.assertEquals(GridValue.ValueType.FIT_CONTENT, ((FixedRepeatValue) actualColValues.get(3)).getValues().get(0).getType());
 
         List<TemplateValue> actualRowValues = element.<List<TemplateValue>>getProperty(Property.GRID_TEMPLATE_ROWS);
         Assertions.assertEquals(2, actualRowValues.size());
 
         Assertions.assertEquals(GridValue.ValueType.FIXED_REPEAT, actualRowValues.get(0).getType());
-        Assertions.assertEquals(GridValue.ValueType.POINT, ((FixedRepeatValue)actualRowValues.get(0)).getValues().get(0).getType());
+        Assertions.assertEquals(GridValue.ValueType.POINT, ((FixedRepeatValue) actualRowValues.get(0)).getValues().get(0).getType());
         Assertions.assertEquals(GridValue.ValueType.AUTO_REPEAT, actualRowValues.get(1).getType());
-        Assertions.assertEquals(GridValue.ValueType.MINMAX, ((AutoRepeatValue)actualRowValues.get(1)).getValues().get(0).getType());
+        Assertions.assertEquals(GridValue.ValueType.MINMAX, ((AutoRepeatValue) actualRowValues.get(1)).getValues().get(0).getType());
     }
 
     @Test
@@ -801,8 +801,8 @@ public class GridApplierUtilTest extends ExtendedITextTest {
     }
 
     private IElementNode createStylesContainer() {
-        Element element = new Element(com.itextpdf.styledxmlparser.jsoup.parser.Tag.valueOf("div"), "");
-        Element parentElement = new Element(com.itextpdf.styledxmlparser.jsoup.parser.Tag.valueOf("div"), "");
+        Element element = new Element(org.jsoup.parser.Tag.valueOf("div"), "");
+        Element parentElement = new Element(org.jsoup.parser.Tag.valueOf("div"), "");
         parentElement.appendChild(element);
         IElementNode node = new JsoupElementNode(element);
         IElementNode parentNode = new JsoupElementNode(parentElement);
